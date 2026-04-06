@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินระดับการพึ่งพา AI</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #eff6ff;
+            border-color: var(--primary-color);
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #result-section {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #f1f5f9;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .result-description {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .reset-btn {
+            margin-top: 20px;
+            background: none;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h1>แบบประเมินระดับการพึ่งพา AI</h1>
+    
+    <form id="quiz-form">
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 1: ในช่วง 1 สัปดาห์ที่ผ่านมา คุณเรียกใช้งาน AI (เช่น Gemini, ChatGPT, Claude ฯลฯ) บ่อยแค่ไหน?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="1" required> แทบไม่ได้ใช้เลย หรือไม่ได้ใช้เลย</label>
+                <label class="option-label"><input type="radio" name="q1" value="2"> 1-3 วันต่อสัปดาห์ (ใช้เฉพาะกิจ)</label>
+                <label class="option-label"><input type="radio" name="q1" value="3"> ใช้เกือบทุกวัน (วันละ 1-2 ครั้ง)</label>
+                <label class="option-label"><input type="radio" name="q1" value="4"> ใช้หลายครั้งในแต่ละวัน (เปิดทิ้งไว้เป็นผู้ช่วยประจำตัว)</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 2: เมื่อคุณต้องเริ่มต้นโปรเจกต์ใหม่ คิดงาน หรือแก้ปัญหาที่ซับซ้อน สิ่งแรกที่คุณมักจะทำคืออะไร?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="1" required> นั่งคิดและร่างโครงสร้างด้วยตัวเองก่อน</label>
+                <label class="option-label"><input type="radio" name="q2" value="2"> ค้นหาข้อมูลทั่วไป หรือปรึกษาคนรอบข้าง</label>
+                <label class="option-label"><input type="radio" name="q2" value="3"> พิมพ์ถาม AI ให้ช่วยโยนไอเดียหรือร่างโครงสร้างให้ทันที</label>
+                <label class="option-label"><input type="radio" name="q2" value="4"> ให้ AI ทำให้ทั้งหมดแล้วค่อยนำมาเลือก</label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 3: เมื่อ AI ให้คำตอบที่ดูเหมือนจะถูกต้องและเป็นระเบียบเรียบร้อย คุณมักจะจัดการกับข้อมูลนั้นอย่างไร?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="1" required> ตรวจสอบความถูกต้องกับแหล่งข้อมูลอื่นที่เชื่อถือได้เสมอ</label>
+                <label class="option-label"><input type="radio" name="q3" value="2"> อ่านทบทวนและปรับแก้สำนวนด้วยตัวเองก่อนนำไปใช้</label>
+                <label class="option-label"><input type="radio" name="q3" value="3"> ก๊อปปี้ไปใช้งานทันที เพราะเชื่อมั่นว่า AI ประมวลผลมาดีแล้ว</label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 4: ลองสำรวจตัวเองอย่างซื่อสัตย์ คุณรู้สึกว่าความมั่นใจในการ "ตัดสินใจ" หรือ "คิดวิเคราะห์" ด้วยตัวเอง ลดลงบ้างหรือไม่ตั้งแต่มี AI เข้ามาช่วย?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="1" required> ไม่เลย ฉันยังมั่นใจในการคิดและตัดสินใจด้วยตัวเอง 100%</label>
+                <label class="option-label"><input type="radio" name="q4" value="2"> มีบ้างบางครั้งที่อยากให้ AI ช่วยคอนเฟิร์มความคิด</label>
+                <label class="option-label"><input type="radio" name="q4" value="3"> ลดลงพอสมควร เริ่มรู้สึกลังเลถ้าไม่ได้ถาม AI ก่อน</label>
+                <label class="option-label"><input type="radio" name="q4" value="4"> ลดลงมาก แทบไม่กล้าฟันธงอะไรเลยถ้าไม่ได้เอาไปถาม AI</label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 5: สมมติว่าวันนี้ระบบ AI ล่มทั่วโลกใช้งานไม่ได้เลย และคุณมีงานหรือภารกิจสำคัญที่ต้องทำ คุณจะรู้สึกอย่างไร?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="1" required> ไม่กระทบเลย สามารถทำงานต่อไปได้ตามปกติ</label>
+                <label class="option-label"><input type="radio" name="q5" value="2"> หงุดหงิดนิดหน่อย อาจจะทำงานช้าลงบ้างแต่จัดการได้</label>
+                <label class="option-label"><input type="radio" name="q5" value="3"> กระวนกระวายใจ เริ่มเครียดว่าจะทำงานเสร็จไม่ทัน</label>
+                <label class="option-label"><input type="radio" name="q5" value="4"> มืดแปดด้าน รู้สึกไปต่อไม่ถูก ทำงานไม่ได้เลย</label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-text">ข้อ 6: การใช้ AI ช่วยประหยัดเวลาให้คุณได้มาก ในความเป็นจริง คุณมักจะนำเวลาที่เหลือไปทำอะไรเป็นส่วนใหญ่?</span>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="1" required> พักผ่อน ดูแลสุขภาพ หรือใช้เวลากับคนรอบข้าง (Offline time)</label>
+                <label class="option-label"><input type="radio" name="q6" value="2"> นำเวลาไปเรียนรู้ทักษะใหม่ๆ หรือพัฒนางานให้ดีขึ้น</label>
+                <label class="option-label"><input type="radio" name="q6" value="3"> รับงานเพิ่มขึ้น เพื่อให้ได้ปริมาณผลงานที่มากขึ้น</label>
+                <label class="option-label"><input type="radio" name="q6" value="4"> ใช้เวลาอยู่กับหน้าจอเหมือนเดิม (เช่น ไถโซเชียลมีเดีย, ดูซีรีส์)</label>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">ดูผลลัพธ์</button>
+    </form>
+
+    <div id="result-section">
+        <div class="result-title">ผลการประเมินของคุณคือ:</div>
+        <div id="level-text" style="font-size: 1.8rem; font-weight: bold; color: var(--primary-color);"></div>
+        <div class="score-display"><span id="total-score">0</span> คะแนน</div>
+        <div id="result-desc" class="result-description"></div>
+        <button onclick="resetQuiz()" class="reset-btn">ทำแบบทดสอบใหม่</button>
+    </div>
+</div>
+
+<script>
+    const quizForm = document.getElementById('quiz-form');
+    const resultSection = document.getElementById('result-section');
+    const totalScoreSpan = document.getElementById('total-score');
+    const levelText = document.getElementById('level-text');
+    const resultDesc = document.getElementById('result-desc');
+
+    const resultsData = [
+        {
+            min: 6,
+            max: 9,
+            title: "พึ่งพา AI น้อยมาก (Very Low Reliance)",
+            desc: "คุณยังคงเชื่อมั่นในศักยภาพ กระบวนการคิด และการตัดสินใจด้วยตัวเองเป็นหลัก AI แทบไม่มีอิทธิพลต่อการทำงานหรือชีวิตประจำวันของคุณเลย คุณสามารถรับมือกับปัญหาซับซ้อนได้ด้วยทักษะของตนเองอย่างเต็มที่"
+        },
+        {
+            min: 10,
+            max: 13,
+            title: "พึ่งพา AI น้อย (Low Reliance)",
+            desc: "คุณเลือกใช้ AI เป็นเพียงเครื่องมือเสริมเฉพาะกิจในบางโอกาสเท่านั้น คุณยังคงรักษาความเป็นตัวของตัวเอง ทักษะการคิดวิเคราะห์ (Critical Thinking) และสามารถแยกแยะข้อมูลได้อย่างดีเยี่ยม"
+        },
+        {
+            min: 14,
+            max: 17,
+            title: "พึ่งพา AI ปานกลาง (Medium Reliance)",
+            desc: "คุณมีการประยุกต์ใช้ AI ในการทำงานและการใช้ชีวิตอย่างสมดุล (Balanced) รู้จักใช้เครื่องมือเพื่อทุ่นแรงและประหยัดเวลา แต่ในขณะเดียวกันก็ยังเป็นผู้ควบคุมทิศทาง ตรวจสอบความถูกต้อง และตัดสินใจขั้นสุดท้ายด้วยตัวเอง"
+        },
+        {
+            min: 18,
+            max: 20,
+            title: "พึ่งพา AI มาก (High Reliance)",
+            desc: "AI เริ่มเข้ามามีบทบาทสำคัญในการคิดริเริ่มและการทำงานของคุณ คุณอาจเริ่มรู้สึกชินกับการให้ AI ช่วยวางโครงสร้างหรือหาคำตอบให้ก่อน ควรเริ่มระมัดระวังเรื่องการลดทอนทักษะการแก้ปัญหาด้วยตัวเองเมื่อไม่มีเครื่องมือช่วย"
+        },
+        {
+            min: 21,
+            max: 23,
+            title: "พึ่งพา AI มากเกินไป (Excessive Reliance)",
+            desc: "คุณอาจกำลังอยู่ในสภาวะขาด AI ไม่ได้ (AI Dependency) AI มีผลต่อความมั่นใจในการตัดสินใจของคุณค่อนข้างสูง หากระบบล่มอาจส่งผลกระทบต่องานและอารมณ์ของคุณอย่างมาก ควรลองฝึกถอยห่างจากหน้าจอ (Offline time) และกลับมาทบทวนการคิดวิเคราะห์ด้วยตัวเองให้มากขึ้น"
+        }
+    ];
+
+    quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let totalScore = 0;
+        const formData = new FormData(quizForm);
+        
+        for (let value of formData.values()) {
+            totalScore += parseInt(value);
+        }
+
+        const result = resultsData.find(r => totalScore >= r.min && totalScore <= r.max);
+
+        if (result) {
+            totalScoreSpan.textContent = totalScore;
+            levelText.textContent = result.title;
+            resultDesc.textContent = result.desc;
+            
+            quizForm.style.display = 'none';
+            resultSection.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    function resetQuiz() {
+        quizForm.reset();
+        quizForm.style.display = 'block';
+        resultSection.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
